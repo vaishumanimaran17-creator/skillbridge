@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge | Exchange Skills, Grow Together</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f8ff;
+    color: #202044;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #6558d3;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+.hero {
+    padding: 95px 8%;
+    background: linear-gradient(120deg, #e9e5ff, #f4efff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #7059d9;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #62627a;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #7059d9;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-art {
+    background: white;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 15px 40px #bcb3e655;
+    font-size: 75px;
+    text-align: center;
+}
+
+.hero-art p {
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.section > p {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #0000000c;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card .emoji {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.cta {
+    margin: 30px 8% 65px;
+    padding: 55px 25px;
+    text-align: center;
+    background: #28234f;
+    color: white;
+    border-radius: 20px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    color: #777;
+}
+
+@media(max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SkillBridge ✨</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="#skills">Explore</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Share What You Know. <span>Learn What You Love.</span></h1>
+
+        <p>
+            Discover a community where everyone has something to teach
+            and something new to learn. Exchange skills, meet people
+            and grow together!
+        </p>
+
+        <a href="#skills" class="btn">Explore Skills →</a>
+    </div>
+
+    <div class="hero-art">
+        🤝
+        <p>Learn • Share • Grow</p>
+    </div>
+</section>
+
+<section class="section" id="skills">
+    <h2>Discover What You Can Learn</h2>
+    <p>Explore skills shared by our learning community.</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h3>Programming</h3>
+            <p>Python, Java, Web Development and more.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎨</div>
+            <h3>Creative Design</h3>
+            <p>Graphic design, photography and creativity.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📊</div>
+            <h3>Data & Analytics</h3>
+            <p>Data analysis, Excel and visualisation.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🗣️</div>
+            <h3>Communication</h3>
+            <p>Languages, public speaking and presentation.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta" id="about">
+    <h2>Everyone Has a Skill Worth Sharing!</h2>
+    <p>Start learning from others and sharing your knowledge.</p>
+    <a href="/register" class="btn">Join Our Community →</a>
+</section>
+
+<footer>
+    © 2026 SkillBridge | Exchange Skills, Grow Together
+</footer>
+
+</body>
+</html>
