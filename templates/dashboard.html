@@ -34,7 +34,13 @@ nav {
     color: #6558d3;
 }
 
-.logout {
+.nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links a {
     color: #6558d3;
     text-decoration: none;
     font-weight: bold;
@@ -145,6 +151,15 @@ button:hover {
 }
 
 @media(max-width: 650px) {
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
     input, select {
         width: 100%;
         margin: 8px 0;
@@ -161,7 +176,11 @@ button:hover {
 
 <nav>
     <div class="logo">SkillBridge ✨</div>
-    <a class="logout" href="/logout">Logout ↗</a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('matches') }}">Find Skill Matches ✨</a>
+        <a href="/logout">Logout ↗</a>
+    </div>
 </nav>
 
 <div class="container">
