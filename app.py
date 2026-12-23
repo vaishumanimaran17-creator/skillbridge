@@ -158,5 +158,56 @@ def logout():
     return redirect(url_for("home"))
 
 
+# SMART SKILL MATCHING
+
+@app.route("/matches")
+def matches():
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    current_user_id = session["user_id"]
+
+    my_teaching = Skill.query.filter_by(
+        user_id=current_user_id,
+        skill_type="Teach"
+    ).all()
+
+    my_learning = Skill.query.filter_by(
+        user_id=current_user_id,
+        skill_type="Learn"
+    ).all()
+
+    all_skills = Skill.query.filter(
+        Skill.user_id != current_user_id
+    ).all()
+
+    matches_found = []
+
+    for teach_skill in my_teaching:
+        for learn_skill in my_learning:
+            for other_skill in all_skills:
+                if (
+                    other_skill.skill_type == "Teach"
+                    and other_skill.skill_name.strip().lower()
+                    == learn_skill.skill_name.strip().lower()
+                ):
+                    for other_learning in all_skills:
+                        if (
+                            other_learning.user_id == other_skill.user_id
+                            and other_learning.skill_type == "Learn"
+                            and other_learning.skill_name.strip().lower()
+                            == teach_skill.skill_name.strip().lower()
+                        ):
+                            matches_found.append({
+                                "user_id": other_skill.user_id,
+                                "teaches": other_skill.skill_name,
+                                "learns": other_learning.skill_name
+                            })
+
+    return render_template(
+        "matches.html",
+        matches=matches_found
+    )
+
 if __name__ == "__main__":
     app.run(debug=True)
