@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Matches | SkillBridge</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f6f5ff;
+            color: #24213b;
+        }
+        header {
+            background: #5b3cc4;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            margin: 16px 0;
+            box-shadow: 0 5px 20px #29205a12;
+        }
+        .pill {
+            display: inline-block;
+            background: #eee9ff;
+            color: #5532b7;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin: 5px;
+        }
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+        .button {
+            display: inline-block;
+            background: #5b3cc4;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <strong>SkillBridge</strong>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Your Skill Matches ✨</h1>
+    <p>Members who can exchange skills with you.</p>
+
+    {% if matches %}
+        {% for match in matches %}
+            <section class="card">
+                <h2>Mutual skill exchange found!</h2>
+                <p>Member ID: {{ match.user_id }}</p>
+                <span class="pill">They can teach: {{ match.teaches }}</span>
+                <span class="pill">They want to learn: {{ match.learns }}</span>
+            </section>
+        {% endfor %}
+    {% else %}
+        <section class="card empty">
+            <h2>No mutual matches yet</h2>
+            <p>
+                Add both a skill you can teach and a skill you want to learn.
+                Other members must have the opposite combination.
+            </p>
+        </section>
+    {% endif %}
+
+    <a class="button" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</main>
+</body>
+</html>
